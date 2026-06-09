@@ -27,7 +27,7 @@ class Thumbnail(SQLModel, table=True):
 
 class Job(SQLModel, table=True):
     id: str = Field(default_factory=_uuid, primary_key=True)
-    promote: str = Field(default="")
+    prompt: str = Field(default="")
     num_thumbnails: int = Field(default=1, ge=1, le=3)
     headshot_url: str = Field(default="")
     status: str = Field(default="pending")

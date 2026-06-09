@@ -47,7 +47,7 @@ class GetJobResponse(BaseModel):
 
 
 class JobResponse(BaseModel):
-    id: int
+    id: str
     prompt: str
     num_thumbnails: int
     status: str
@@ -78,7 +78,7 @@ async def create_job(
             status_code=400, detail="Number of thumbnails must be between 1 and 3"
         )
     job = Job(
-        promote=request.promote,
+        prompt=request.prompt,
         headshot_url=request.headshot_url,
         num_thumbnails=request.num_thumbnails,
     )

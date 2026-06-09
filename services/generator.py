@@ -36,7 +36,7 @@ STYLE_ORDER = ["bold_dramatic", "clean_minimal", "vibrant_energetic"]
 
 
 async def generate_single_thumbnail(
-    thumbnail_id: int, prompt: str, headshot_url: str
+    thumbnail_id: str, prompt: str, headshot_url: str
 ) -> Thumbnail:
     # DB mark -> generating
     with Session(engine) as session:
@@ -71,7 +71,7 @@ async def generate_single_thumbnail(
         logger.error(f"Failed to generate thumbnail {thumbnail_id}: {e}")
         with Session(engine) as session:
             thumb = session.get(Thumbnail, thumbnail_id)
-            thumb.status = "error"
+            thumb.status = "failed"
             thumb.error_message = str(e)[:500]
             session.add(thumb)
             session.commit()
@@ -86,7 +86,7 @@ async def process_job(job_id: str):
         session.add(job)
         session.commit()
 
-        thumbnails = session.exec(session(Thumbnail).where(Thumbnail.job_id == job_id))
+        thumbnails = session.exec(select(Thumbnail).where(Thumbnail.job_id == job_id)).all()
         thumbnails_ids = [t.id for t in thumbnails]
 
         tasks = [
